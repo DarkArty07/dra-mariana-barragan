@@ -85,8 +85,6 @@ copy.setAttribute("aria-hidden", "true");
 copy.querySelectorAll("img").forEach((image) => { image.alt = ""; });
 track.append(copy);
 carousel.classList.add("motion-ready");
-const pauseButton = document.querySelector("#pausar-marcas");
-const pauseLabel = pauseButton.querySelector(".motion-label");
 let userPaused = false;
 let hovered = false;
 let focused = false;
@@ -96,17 +94,7 @@ function updateCarousel() {
   const stopped = userPaused || hovered || focused || reduce || document.hidden;
   carousel.dataset.paused = String(stopped);
   carousel.dataset.reduced = String(reduce);
-  pauseButton.disabled = reduce;
-  pauseButton.setAttribute("aria-pressed", String(userPaused || reduce));
-  pauseLabel.textContent = reduce ? "Movimiento reducido" : userPaused ? "Reanudar carrusel" : "Pausar carrusel";
-  pauseButton.firstElementChild.textContent = userPaused || reduce ? "▷" : "Ⅱ";
 }
-pauseButton.hidden = false;
-pauseButton.addEventListener("click", () => {
-  userPaused = !userPaused;
-  updateCarousel();
-});
-// El botón queda fuera de la pausa temporal: Reanudar funciona sin perder foco.
 carouselWindow.addEventListener("pointerenter", (event) => {
   if (event.pointerType !== "mouse") return;
   hovered = true;
